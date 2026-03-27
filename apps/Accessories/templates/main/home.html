@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>متجر القدس الشريف</title>
+    <style>
+        :root {
+            --primary: #6c5ce7; /* البنفسجي الملكي */
+            --accent: #a29bfe;
+            --white: #ffffff;
+            --bg: #f4f7f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); }
+
+        /* Header احترافي */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 24px; font-weight: bold; }
+
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* شبكة المنتجات */
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .product-card:hover { transform: translateY(-10px); }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .product-card h3 { margin: 15px 0 5px; color: #333; }
+        .product-card .price { color: var(--primary); font-size: 20px; font-weight: bold; margin-bottom: 15px; }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .add-btn:hover { background: #5849d4; box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Accessories Elite</div>
+    <nav>
+        <ul>
+            <li><a href="/">الرئيسيه</a></li>
+            <li><a href="/?cat=Watches">ساعات</a></li>
+            <li><a href="/?cat=Perfumes">عطور</a></li>
+            <li><a href="/?cat=Jewerly">مجوهرات</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>أجمل الإكسسوارات والمجوهرات</h1>
+    <p>اكتشف تشكيلتنا الجديدة من الفخامة</p>
+</section>
+
+<main class="container">
+    <div class="product-grid">
+        {% for item in producte %}
+        <div class="product-card">
+            <img src="https://source.unsplash.com/featured/?{{ item.name }},luxury" alt="{{ item.name }}">
+            <h3>{{ item.name }}</h3>
+            <p style="color: #777; padding: 0 10px; font-size: 14px;">{{ item.description }}</p>
+            <p class="price">{{ item.price }} EGP</p>
+            <button class="add-btn">أضف للسلة</button>
+        </div>
+        {% endfor %}
+    </div>
+       
+    <div>
+        <img src="static/images/imgs.png/ring.jpg/morgan-alley-kXA0kGuc5U8-unsplash.jpg" alt="img the good">    
+    </div>
+
+
+    <div align="left">
+            <p>
+                Lorem ipsum dolor sit amet consectetur, adipisicing elit.<br>
+                 Porro sit voluptatum eos culpa harum quisquam blanditiis voluptatibus exercitationem veniam cum.
+            </p>
+        </div>
+</main>
+
+</body>
+</html>
+
+
