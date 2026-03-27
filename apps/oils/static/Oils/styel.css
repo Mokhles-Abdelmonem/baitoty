@@ -1,0 +1,35 @@
+body {
+    background: #f8f9fa;
+    direction: rtl;
+}
+
+/* كارت المنتج */
+.product-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+/* الصور */
+.card img {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* السعر */
+.price {
+    color: green;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* زرار */
+button {
+    border-radius: 10px;
+}
+
+ 
